@@ -3,192 +3,1102 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EL RAYO | Seguimiento Logístico Argentina</title>
-  <!-- Tailwind CSS CDN Oficial -->
-  <script src="https://tailwindcss.com"></script>
-  <!-- Librería para lectura de códigos QR -->
-  <script src="https://unpkg.com"></script>
-  <!-- Iconos Lucide CDN Oficial -->
-  <script src="https://unpkg.com"></script>
+  <title>EL RAYO | Logística Nacional Argentina</title>
   <style>
+    :root {
+      --bg-page: #eef2f6;
+      --bg-card: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-strong: #cbd5e1;
+      --amber: #f59e0b;
+      --amber-light: #fef3c7;
+      --amber-dark: #b45309;
+      --blue: #2563eb;
+      --blue-light: #dbeafe;
+      --blue-dark: #1d4ed8;
+      --green: #10b981;
+      --green-light: #d1fae5;
+      --green-dark: #047857;
+      --purple: #7c3aed;
+      --purple-light: #ede9fe;
+      --rose: #e11d48;
+      --rose-light: #ffe4e6;
+      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background-color: #f8fafc;
+      background: linear-gradient(180deg, #e2e8f0 0%, #f8fafc 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 20px 16px 60px;
+      display: flex;
+      justify-content: center;
     }
-    .badge-transition {
-      transition: all 0.15s ease-in-out;
+
+    .app-shell {
+      width: 100%;
+      max-width: 1080px;
+      background: var(--bg-card);
+      border: 2px solid #94a3b8;
+      border-radius: 24px;
+      box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.18);
+      overflow: hidden;
     }
-    .badge-transition:active {
-      transform: scale(0.95);
+
+    .header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #ffffff;
+      padding: 20px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border-bottom: 4px solid var(--amber);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-icon {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+      color: #0f172a;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.45);
+      border: 2px solid #fef3c7;
+    }
+
+    .brand h1 {
+      font-size: 1.55rem;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      line-height: 1.1;
+    }
+
+    .brand p {
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      margin-top: 3px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 11px 18px;
+      border-radius: 12px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.05);
+    }
+
+    .btn:active {
+      transform: translateY(0) scale(0.97);
+    }
+
+    .btn-qr {
+      background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+      color: #0f172a;
+      border-color: #fef3c7;
+      box-shadow: 0 6px 16px rgba(245, 158, 11, 0.4);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      color: #ffffff;
+      border-color: #93c5fd;
+      box-shadow: 0 6px 14px rgba(37, 99, 235, 0.3);
+      width: 100%;
+    }
+
+    .btn-outline {
+      background: #f8fafc;
+      color: #334155;
+      border-color: #cbd5e1;
+      padding: 8px 14px;
+      font-size: 0.8rem;
+    }
+
+    .btn-outline:hover {
+      background: #e2e8f0;
+    }
+
+    .content {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .counters-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .counter-card {
+      border-radius: 16px;
+      padding: 18px 20px;
+      border: 2px solid;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: var(--shadow);
+    }
+
+    .counter-prep {
+      background: #fffbeb;
+      border-color: #f59e0b;
+    }
+    .counter-prep .counter-val { color: #b45309; }
+    .counter-prep .counter-icon { background: #fef3c7; color: #d97706; border: 2px solid #fcd34d; }
+
+    .counter-way {
+      background: #eff6ff;
+      border-color: #3b82f6;
+    }
+    .counter-way .counter-val { color: #1d4ed8; }
+    .counter-way .counter-icon { background: #dbeafe; color: #2563eb; border: 2px solid #93c5fd; }
+
+    .counter-done {
+      background: #ecfdf5;
+      border-color: #10b981;
+    }
+    .counter-done .counter-val { color: #047857; }
+    .counter-done .counter-icon { background: #d1fae5; color: #059669; border: 2px solid #6ee7b7; }
+
+    .counter-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-muted);
+    }
+
+    .counter-val {
+      font-size: 2.1rem;
+      font-weight: 900;
+      line-height: 1.1;
+      margin-top: 4px;
+    }
+
+    .counter-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .panel {
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .panel-header {
+      background: #f1f5f9;
+      padding: 14px 20px;
+      border-bottom: 2px solid #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: #1e293b;
+    }
+
+    .panel-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .panel-body {
+      padding: 20px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+      align-items: end;
+    }
+
+    .field label {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #334155;
+      margin-bottom: 6px;
+    }
+
+    .control {
+      width: 100%;
+      padding: 10px 12px;
+      border: 2px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #0f172a;
+      background: #ffffff;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .control:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+    }
+
+    .filters-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+    }
+
+    .orders-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .orders-header h2 {
+      font-size: 1.05rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .orders-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .order-card {
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .order-card:hover {
+      transform: translateY(-2px);
+      border-color: #64748b;
+    }
+
+    .order-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1.5px dashed #cbd5e1;
+    }
+
+    .order-num-label {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #64748b;
+    }
+
+    .order-num {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .service-pill {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1.5px solid;
+      white-space: nowrap;
+    }
+
+    .srv-express { background: var(--purple-light); color: var(--purple); border-color: #c4b5fd; }
+    .srv-contra { background: var(--rose-light); color: var(--rose); border-color: #fda4af; }
+    .srv-std { background: #f1f5f9; color: #334155; border-color: #cbd5e1; }
+
+    .order-info {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.86rem;
+      color: #334155;
+    }
+
+    .info-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+    }
+
+    .info-row svg {
+      color: #64748b;
+      flex-shrink: 0;
+    }
+
+    .order-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .btn-status {
+      flex: 1;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 2px solid;
+      font-weight: 800;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-status:hover {
+      filter: brightness(0.96);
+      transform: scale(1.01);
+    }
+
+    .btn-status:active {
+      transform: scale(0.97);
+    }
+
+    .st-prep { background: var(--amber-light); color: var(--amber-dark); border-color: var(--amber); }
+    .st-way { background: var(--blue-light); color: var(--blue-dark); border-color: var(--blue); }
+    .st-done { background: var(--green-light); color: var(--green-dark); border-color: var(--green); }
+
+    .btn-del {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 2px solid #fecdd3;
+      background: #fff1f2;
+      color: #e11d48;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-del:hover {
+      background: #ffe4e6;
+      border-color: #fb7185;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      background: #f8fafc;
+      border: 2px dashed #94a3b8;
+      border-radius: 16px;
+      padding: 36px 20px;
+      text-align: center;
+      color: #475569;
+      font-weight: 600;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      border: 3px solid #0f172a;
+      border-radius: 20px;
+      width: 100%;
+      max-width: 420px;
+      overflow: hidden;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4);
+    }
+
+    .modal-head {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 3px solid var(--amber);
+    }
+
+    .modal-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .qr-scanner-frame {
+      border: 3px dashed #3b82f6;
+      background: #eff6ff;
+      border-radius: 16px;
+      padding: 24px 16px;
+      text-align: center;
+      position: relative;
+    }
+
+    .qr-quick-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .qr-chip {
+      background: #f1f5f9;
+      border: 1.5px solid #94a3b8;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      color: #1e293b;
+    }
+
+    .qr-chip:hover {
+      background: #fef3c7;
+      border-color: #f59e0b;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: #0f172a;
+      color: #ffffff;
+      border: 2px solid var(--amber);
+      padding: 12px 20px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
+      opacity: 0;
+      transition: all 0.25s ease;
+      z-index: 200;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    @media (max-width: 900px) {
+      .form-grid, .filters-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .orders-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 10px 8px 40px; }
+      .content { padding: 16px; gap: 18px; }
+      .counters-grid { grid-template-columns: 1fr; gap: 10px; }
+      .form-grid, .filters-grid, .orders-grid { grid-template-columns: 1fr; }
+      .header { padding: 16px; }
+      .btn-qr { width: 100%; }
     }
   </style>
 </head>
-<body class="text-slate-800 pb-14">
+<body>
 
-  <!-- HEADER -->
-  <header class="bg-slate-900 text-white sticky top-0 z-30 shadow-md">
-    <div class="max-w-6xl mx-auto px-4 py-3.5 flex items-center justify-between">
-      <div class="flex items-center gap-2.5">
-        <div class="bg-amber-400 text-slate-900 p-2 rounded-lg shadow">
-          <i data-lucide="zap" class="w-6 h-6 fill-current"></i>
+  <div class="app-shell">
+    <!-- CABECERA -->
+    <header class="header">
+      <div class="brand">
+        <div class="brand-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
         </div>
         <div>
-          <h1 class="text-xl font-extrabold tracking-tight leading-none">EL RAYO</h1>
-          <p class="text-xs text-slate-400 font-medium mt-0.5">Logística Nacional • Argentina</p>
+          <h1>EL RAYO</h1>
+          <p>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            Logística Nacional • 23 Provincias y CABA
+          </p>
         </div>
       </div>
 
-      <button onclick="abrirModalQR()" class="flex items-center gap-1.5 bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold text-sm px-3.5 py-2 rounded-lg shadow transition cursor-pointer">
-        <i data-lucide="qr-code" class="w-4 h-4"></i>
-        <span>Escanear QR</span>
+      <button type="button" class="btn btn-qr" onclick="abrirModalQR()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <rect x="3" y="3" width="7" height="7"></rect>
+          <rect x="14" y="3" width="7" height="7"></rect>
+          <rect x="14" y="14" width="7" height="7"></rect>
+          <rect x="3" y="14" width="7" height="7"></rect>
+        </svg>
+        Escanear Código QR
       </button>
-    </div>
-  </header>
+    </header>
 
-  <main class="max-w-6xl mx-auto px-4 pt-6 space-y-6">
+    <main class="content">
 
-    <!-- CONTADORES DE ESTADO -->
-    <section class="grid grid-cols-3 gap-3 sm:gap-4">
-      <div class="bg-white border border-slate-200 rounded-xl p-3.5 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between">
-        <div>
-          <p class="text-xs sm:text-sm font-semibold text-slate-500 uppercase tracking-wider">Preparando</p>
-          <p id="count-preparando" class="text-2xl sm:text-3xl font-extrabold text-amber-600 mt-1">0</p>
-        </div>
-        <div class="hidden sm:flex bg-amber-100 text-amber-600 p-3 rounded-full">
-          <i data-lucide="package" class="w-6 h-6"></i>
-        </div>
-      </div>
-
-      <div class="bg-white border border-slate-200 rounded-xl p-3.5 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between">
-        <div>
-          <p class="text-xs sm:text-sm font-semibold text-slate-500 uppercase tracking-wider">En Camino</p>
-          <p id="count-camino" class="text-2xl sm:text-3xl font-extrabold text-blue-600 mt-1">0</p>
-        </div>
-        <div class="hidden sm:flex bg-blue-100 text-blue-600 p-3 rounded-full">
-          <i data-lucide="truck" class="w-6 h-6"></i>
-        </div>
-      </div>
-
-      <div class="bg-white border border-slate-200 rounded-xl p-3.5 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between">
-        <div>
-          <p class="text-xs sm:text-sm font-semibold text-slate-500 uppercase tracking-wider">Entregado</p>
-          <p id="count-entregado" class="text-2xl sm:text-3xl font-extrabold text-emerald-600 mt-1">0</p>
-        </div>
-        <div class="hidden sm:flex bg-emerald-100 text-emerald-600 p-3 rounded-full">
-          <i data-lucide="check-circle-2" class="w-6 h-6"></i>
-        </div>
-      </div>
-    </section>
-
-    <!-- FORMULARIO NUEVO PEDIDO -->
-    <section class="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
-      <button type="button" onclick="toggleFormulario()" class="w-full px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between text-left font-bold text-slate-800 hover:bg-slate-100 transition cursor-pointer">
-        <span class="flex items-center gap-2">
-          <i data-lucide="plus-circle" class="w-5 h-5 text-amber-500"></i>
-          Registrar Nuevo Envío
-        </span>
-        <i id="form-chevron" data-lucide="chevron-down" class="w-5 h-5 text-slate-500 transition-transform"></i>
-      </button>
-
-      <form id="form-pedido" onsubmit="agregarPedido(event)" class="p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-        <div>
-          <label class="block text-xs font-bold text-slate-600 uppercase mb-1">N° de Pedido *</label>
-          <input type="text" id="input-numero" required placeholder="Ej: RY-1045" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400" />
+      <!-- CONTADORES DE ESTADO -->
+      <section class="counters-grid">
+        <div class="counter-card counter-prep">
+          <div>
+            <div class="counter-label">Preparando</div>
+            <div id="count-preparando" class="counter-val">0</div>
+          </div>
+          <div class="counter-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+              <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+              <line x1="12" y1="22.08" x2="12" y2="12"></line>
+            </svg>
+          </div>
         </div>
 
-        <div>
-          <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Provincia / Destino *</label>
-          <select id="input-destino" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-amber-400">
-            <option value="">Seleccionar...</option>
-          </select>
+        <div class="counter-card counter-way">
+          <div>
+            <div class="counter-label">En Camino</div>
+            <div id="count-camino" class="counter-val">0</div>
+          </div>
+          <div class="counter-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+              <rect x="1" y="3" width="15" height="13"></rect>
+              <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+              <circle cx="5.5" cy="18.5" r="2.5"></circle>
+              <circle cx="18.5" cy="18.5" r="2.5"></circle>
+            </svg>
+          </div>
         </div>
 
-        <div>
-          <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Transportista *</label>
-          <select id="input-transportista" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-amber-400">
-            <option value="">Seleccionar...</option>
-          </select>
+        <div class="counter-card counter-done">
+          <div>
+            <div class="counter-label">Entregado</div>
+            <div id="count-entregado" class="counter-val">0</div>
+          </div>
+          <div class="counter-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+              <polyline points="22 4 12 14.01 9 11.01"></polyline>
+            </svg>
+          </div>
         </div>
+      </section>
 
-        <div>
-          <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Servicio / Prioridad *</label>
-          <select id="input-servicio" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-amber-400">
-            <option value="Estándar">Estándar</option>
-            <option value="Express">Express ⚡</option>
-            <option value="Contra reembolso">Contra reembolso 💵</option>
-          </select>
+      <!-- FORMULARIO NUEVO PEDIDO -->
+      <section class="panel">
+        <div class="panel-header">
+          <div class="panel-title">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.5">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="8" x2="12" y2="16"></line>
+              <line x1="8" y1="12" x2="16" y2="12"></line>
+            </svg>
+            Registrar Nuevo Pedido
+          </div>
         </div>
+        <div class="panel-body">
+          <form id="form-pedido" class="form-grid" onsubmit="agregarPedido(event)">
+            <div class="field">
+              <label>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="4" y1="9" x2="20" y2="9"></line><line x1="4" y1="15" x2="20" y2="15"></line><line x1="10" y1="3" x2="8" y2="21"></line><line x1="16" y1="3" x2="14" y2="21"></line></svg>
+                N° Pedido *
+              </label>
+              <input type="text" id="input-numero" class="control" required placeholder="Ej: RY-1045" />
+            </div>
 
-        <div class="flex items-end">
-          <button type="submit" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm py-2.5 px-4 rounded-lg shadow transition flex items-center justify-center gap-2 cursor-pointer">
-            <i data-lucide="send" class="w-4 h-4"></i>
-            Guardar Pedido
+            <div class="field">
+              <label>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                Provincia / CABA *
+              </label>
+              <select id="input-destino" class="control" required>
+                <option value="">Seleccionar...</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+                Transportista *
+              </label>
+              <select id="input-transportista" class="control" required>
+                <option value="">Seleccionar...</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                Servicio / Prioridad *
+              </label>
+              <select id="input-servicio" class="control" required>
+                <option value="Estándar">Estándar</option>
+                <option value="Express">Express ⚡</option>
+                <option value="Contra reembolso">Contra reembolso 💵</option>
+              </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+                <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                <polyline points="7 3 7 8 15 8"></polyline>
+              </svg>
+              Agregar Pedido
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- FILTROS -->
+      <section class="panel">
+        <div class="panel-header">
+          <div class="panel-title">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2.5">
+              <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+            </svg>
+            Filtros de Búsqueda y Región
+          </div>
+          <button type="button" class="btn btn-outline" onclick="limpiarFiltros()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            Limpiar Filtros
           </button>
         </div>
-      </form>
-    </section>
+        <div class="panel-body">
+          <div class="filters-grid">
+            <input type="text" id="filtro-numero" class="control" oninput="renderizarPedidos()" placeholder="🔍 Buscar N° pedido..." />
 
-    <!-- BARRA DE FILTROS -->
-    <section class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm space-y-3">
-      <div class="flex items-center justify-between">
-        <h2 class="text-sm font-bold text-slate-700 flex items-center gap-1.5">
-          <i data-lucide="filter" class="w-4 h-4 text-slate-500"></i>
-          Filtros de Búsqueda
-        </h2>
-        <button type="button" onclick="limpiarFiltros()" class="text-xs font-semibold text-amber-600 hover:text-amber-700 underline cursor-pointer">
-          Limpiar filtros
-        </button>
-      </div>
+            <select id="filtro-provincia" class="control" onchange="renderizarPedidos()">
+              <option value="">📍 Todas las Provincias</option>
+            </select>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-        <div class="relative">
-          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-2.5"></i>
-          <input type="text" id="filtro-numero" oninput="renderizarPedidos()" placeholder="Buscar N° pedido..." class="w-full border border-slate-300 rounded-lg pl-9 pr-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400" />
+            <select id="filtro-transportista" class="control" onchange="renderizarPedidos()">
+              <option value="">🚚 Todos los Transportistas</option>
+            </select>
+
+            <select id="filtro-servicio" class="control" onchange="renderizarPedidos()">
+              <option value="">⚡ Todos los Servicios</option>
+              <option value="Express">Express ⚡</option>
+              <option value="Estándar">Estándar</option>
+              <option value="Contra reembolso">Contra reembolso 💵</option>
+            </select>
+
+            <select id="filtro-estado" class="control" onchange="renderizarPedidos()">
+              <option value="">📦 Todos los Estados</option>
+              <option value="preparando">Preparando</option>
+              <option value="en camino">En camino</option>
+              <option value="entregado">Entregado</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- LISTADO DE PEDIDOS -->
+      <section>
+        <div class="orders-header">
+          <h2>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0f172a" stroke-width="2.5">
+              <line x1="8" y1="6" x2="21" y2="6"></line>
+              <line x1="8" y1="12" x2="21" y2="12"></line>
+              <line x1="8" y1="18" x2="21" y2="18"></line>
+              <line x1="3" y1="6" x2="3.01" y2="6"></line>
+              <line x1="3" y1="12" x2="3.01" y2="12"></line>
+              <line x1="3" y1="18" x2="3.01" y2="18"></line>
+            </svg>
+            Envíos Registrados (<span id="total-mostrados">0</span>)
+          </h2>
+          <span style="font-size: 0.8rem; color: #475569; font-weight: 700;">
+            Haz clic en el botón de estado para avanzarlo
+          </span>
         </div>
 
-        <select id="filtro-provincia" onchange="renderizarPedidos()" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-amber-400">
-          <option value="">Todas las Provincias / CABA</option>
-        </select>
+        <div id="lista-pedidos" class="orders-grid"></div>
+      </section>
 
-        <select id="filtro-transportista" onchange="renderizarPedidos()" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-amber-400">
-          <option value="">Todos los Transportistas</option>
-        </select>
+    </main>
+  </div>
 
-        <select id="filtro-servicio" onchange="renderizarPedidos()" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-amber-400">
-          <option value="">Todos los Servicios</option>
-          <option value="Express">Express ⚡</option>
-          <option value="Estándar">Estándar</option>
-          <option value="Contra reembolso">Contra reembolso 💵</option>
-        </select>
-
-        <select id="filtro-estado" onchange="renderizarPedidos()" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-amber-400">
-          <option value="">Todos los Estados</option>
-          <option value="preparando">Preparando</option>
-          <option value="en camino">En camino</option>
-          <option value="entregado">Entregado</option>
-        </select>
-      </div>
-    </section>
-
-    <!-- LISTADO DE PEDIDOS -->
-    <section>
-      <div class="flex items-center justify-between mb-3">
-        <h2 class="text-base font-bold text-slate-800">
-          Pedidos Activos (<span id="total-mostrados">0</span>)
-        </h2>
-        <p class="text-xs text-slate-500">Haz clic en el estado para avanzarlo</p>
-      </div>
-
-      <div id="lista-pedidos" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-    </section>
-
-  </main>
-
-  <!-- MODAL ESCÁNER QR -->
-  <div id="modal-qr" class="fixed inset-0 bg-slate-900/75 z-50 hidden flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl">
-      <div class="bg-slate-900 text-white px-5 py-3.5 flex items-center justify-between">
-        <div class="flex items-center gap-2 font-bold">
-          <i data-lucide="qr-code" class="w-5 h-5 text-amber-400"></i>
-          <span>Lector QR • EL RAYO</span>
+  <!-- MODAL LECTOR QR -->
+  <div id="modal-qr" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div style="display:flex; align-items:center; gap:8px; font-weight:900;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2.5">
+            <rect x="3" y="3" width="7" height="7"></rect>
+            <rect x="14" y="3" width="7" height="7"></rect>
+            <rect x="14" y="14" width="7" height="7"></rect>
+            <rect x="3" y="14" width="7" height="7"></rect>
+          </svg>
+          Escáner QR • EL RAYO
         </div>
+        <button type="button" onclick="cerrarModalQR()" style="background:none; border:none; color:#fff; font-size:1.3rem; cursor:pointer; font-weight:bold;">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="qr-scanner-frame">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" style="margin:0 auto 8px;">
+            <path d="M3 7V5a2 2 0 0 1 2-2h2"></path>
+            <path d="M17 3h2a2 2 0 0 1 2 2v2"></path>
+            <path d="M21 17v2a2 2 0 0 1-2 2h-2"></path>
+            <path d="M7 21H5a2 2 0 0 1-2-2v-2"></path>
+            <line x1="7" y1="12" x2="17" y2="12"></line>
+          </svg>
+          <p style="font-weight:800; font-size:0.9rem; color:#1e3a8a;">Lector de Etiquetas QR Activo</p>
+          <p style="font-size:0.78rem; color:#475569; margin-top:4px;">Ingresa o selecciona un código para avanzar su estado automáticamente.</p>
+        </div>
+
+        <div class="field">
+          <label>Código de Pedido:</label>
+          <div style="display:flex; gap:8px;">
+            <input type="text" id="qr-manual-input" class="control" placeholder="Ej: RY-1001" />
+            <button type="button" class="btn btn-qr" onclick="procesarCodigoQR(document.getElementById('qr-manual-input').value)">Leer</button>
+          </div>
+        </div>
+
+        <div>
+          <span style="font-size:0.75rem; font-weight:800; color:#64748b; text-transform:uppercase;">Simular lectura rápida:</span>
+          <div id="qr-chips" class="qr-quick-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2.5">
+      <circle cx="12" cy="12" r="10"></circle>
+      <line x1="12" y1="16" x2="12" y2="12"></line>
+      <line x1="12" y1="8" x2="12.01" y2="8"></line>
+    </svg>
+    <span id="toast-msg">Actualizado</span>
+  </div>
+
+  <script>
+    const JURISDICCIONES_ARGENTINA = [
+      "CABA (Ciudad Autónoma de Buenos Aires)",
+      "Buenos Aires",
+      "Catamarca",
+      "Chaco",
+      "Chubut",
+      "Córdoba",
+      "Corrientes",
+      "Entre Ríos",
+      "Formosa",
+      "Jujuy",
+      "La Pampa",
+      "La Rioja",
+      "Mendoza",
+      "Misiones",
+      "Neuquén",
+      "Río Negro",
+      "Salta",
+      "San Juan",
+      "San Luis",
+      "Santa Cruz",
+      "Santa Fe",
+      "Santiago del Estero",
+      "Tierra del Fuego",
+      "Tucumán"
+    ];
+
+    const TRANSPORTISTAS = [
+      "Andreani",
+      "OCA",
+      "Correo Argentino",
+      "Formosa Express",
+      "Credifin",
+      "Mercado Envíos",
+      "Roasa",
+      "Pulqui Pack"
+    ];
+
+    const PEDIDOS_INICIALES = [
+      { id: 1, numero: "RY-1001", destino: "CABA (Ciudad Autónoma de Buenos Aires)", transportista: "Andreani", servicio: "Express", estado: "en camino" },
+      { id: 2, numero: "RY-1002", destino: "Córdoba", transportista: "OCA", servicio: "Estándar", estado: "preparando" },
+      { id: 3, numero: "RY-1003", destino: "Formosa", transportista: "Formosa Express", servicio: "Contra reembolso", estado: "en camino" },
+      { id: 4, numero: "RY-1004", destino: "Santa Fe", transportista: "Credifin", servicio: "Express", estado: "entregado" },
+      { id: 5, numero: "RY-1005", destino: "Mendoza", transportista: "Mercado Envíos", servicio: "Estándar", estado: "preparando" },
+      { id: 6, numero: "RY-1006", destino: "Corrientes", transportista: "Pulqui Pack", servicio: "Estándar", estado: "en camino" },
+      { id: 7, numero: "RY-1007", destino: "Tucumán", transportista: "Roasa", servicio: "Express", estado: "preparando" },
+      { id: 8, numero: "RY-1008", destino: "Buenos Aires", transportista: "Correo Argentino", servicio: "Contra reembolso", estado: "entregado" }
+    ];
+
+    let pedidos = [];
+    try {
+      const saved = localStorage.getItem("el_rayo_pedidos_v2");
+      pedidos = saved ? JSON.parse(saved) : PEDIDOS_INICIALES;
+    } catch (e) {
+      pedidos = PEDIDOS_INICIALES;
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      poblarSelects();
+      renderizarPedidos();
+    });
+
+    function poblarSelects() {
+      const selDestino = document.getElementById("input-destino");
+      const filProvincia = document.getElementById("filtro-provincia");
+
+      JURISDICCIONES_ARGENTINA.forEach(prov => {
+        selDestino.add(new Option(prov, prov));
+        filProvincia.add(new Option(prov, prov));
+      });
+
+      const selTransp = document.getElementById("input-transportista");
+      const filTransp = document.getElementById("filtro-transportista");
+
+      TRANSPORTISTAS.forEach(tr => {
+        selTransp.add(new Option(tr, tr));
+        filTransp.add(new Option(tr, tr));
+      });
+    }
+
+    function guardarLocal() {
+      try {
+        localStorage.setItem("el_rayo_pedidos_v2", JSON.stringify(pedidos));
+      } catch (e) {}
+    }
+
+    function agregarPedido(e) {
+      e.preventDefault();
+      const numero = document.getElementById("input-numero").value.trim().toUpperCase();
+      const destino = document.getElementById("input-destino").value;
+      const transportista = document.getElementById("input-transportista").value;
+      const servicio = document.getElementById("input-servicio").value;
+
+      if (pedidos.some(p => p.numero === numero)) {
+        mostrarToast("El pedido " + numero + " ya está registrado.");
+        return;
+      }
+
+      pedidos.unshift({
+        id: Date.now(),
+        numero,
+        destino,
+        transportista,
+        servicio,
+        estado: "preparando"
+      });
+
+      guardarLocal();
+      document.getElementById("form-pedido").reset();
+      renderizarPedidos();
+      mostrarToast("Pedido " + numero + " agregado con éxito.");
+    }
+
+    function cambiarEstado(id) {
+      const secuencia = ["preparando", "en camino", "entregado"];
+      const pedido = pedidos.find(p => p.id === id);
+      if (!pedido) return;
+
+      const idx = secuencia.indexOf(pedido.estado);
+      pedido.estado = secuencia[(idx + 1) % secuencia.length];
+
+      guardarLocal();
+      renderizarPedidos();
+      mostrarToast(pedido.numero + " pasó a " + pedido.estado.toUpperCase());
+    }
+
+    function eliminarPedido(id) {
+      pedidos = pedidos.filter(p => p.id !== id);
+      guardarLocal();
+      renderizarPedidos();
+      mostrarToast("Pedido eliminado.");
+    }
+
+    function renderizarPedidos() {
+      document.getElementById("count-preparando").textContent = pedidos.filter(p => p.estado === "preparando").length;
+      document.getElementById("count-camino").textContent = pedidos.filter(p => p.estado === "en camino").length;
+      document.getElementById("count-entregado").textContent = pedidos.filter(p => p.estado === "entregado").length;
+
+      const qNum = document.getElementById("filtro-numero").value.trim().toLowerCase();
+      const qProv = document.getElementById("filtro-provincia").value;
+      const qTrans = document.getElementById("filtro-transportista").value;
+      const qServ = document.getElementById("filtro-servicio").value;
+      const qEst = document.getElementById("filtro-estado").value;
+
+      const filtrados = pedidos.filter(p => {
+        return p.numero.toLowerCase().includes(qNum) &&
+               (!qProv || p.destino === qProv) &&
+               (!qTrans || p.transportista === qTrans) &&
+               (!qServ || p.servicio === qServ) &&
+               (!qEst || p.estado === qEst);
+      });
+
+      document.getElementById("total-mostrados").textContent = filtrados.length;
+      const contenedor = document.getElementById("lista-pedidos");
+
+      if (filtrados.length === 0) {
+        contenedor.innerHTML = '<div class="empty-state">No hay pedidos que coincidan con los filtros seleccionados.</div>';
+        return;
+      }
+
+      contenedor.innerHTML = filtrados.map(p => {
+        const srvClass = p.servicio === "Express" ? "srv-express" : (p.servicio === "Contra reembolso" ? "srv-contra" : "srv-std");
+        const stClass = p.estado === "preparando" ? "st-prep" : (p.estado === "en camino" ? "st-way" : "st-done");
+        const stIcon = p.estado === "preparando"
+          ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>'
+          : (p.estado === "en camino"
+            ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>'
+            : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><polyline points="20 6 9 17 4 12"></polyline></svg>');
+
+        return `
+          <div class="order-card">
+            <div>
+              <div class="order-top">
+                <div>
+                  <div class="order-num-label">Orden de Envío</div>
+                  <div class="order-num">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.8"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                    ${p.numero}
+                  </div>
+                </div>
+                <span class="service-pill ${srvClass}">${p.servicio}</span>
+              </div>
+
+              <div class="order-info" style="margin-top:12px;">
+                <div class="info-row">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                  <span>${p.destino}</span>
+                </div>
+                <div class="info-row">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+                  <span>${p.transportista}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="order-actions">
+              <button type="button" class="btn-status ${stClass}" onclick="cambiarEstado(${p.id})">
+                ${stIcon}
+                ${p.estado}
+              </button>
+              <button type="button" class="btn-del" title="Eliminar pedido" onclick="eliminarPedido(${p.id})">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function limpiarFiltros() {
+      document.getElementById("filtro-numero").value = "";
+      document.getElementById("filtro-provincia").value = "";
+      document.getElementById("filtro-transportista").value = "";
+      document.getElementById("filtro-servicio").value = "";
+      document.getElementById("filtro-estado").value = "";
+      renderizarPedidos();
+    }
+
+    function abrirModalQR() {
+      const chips = document.getElementById("qr-chips");
+      chips.innerHTML = pedidos.slice(0, 6).map(p =>
+        `<button type="button" class="qr-chip" onclick="procesarCodigoQR('${p.numero}')">${p.numero}</button>`
+      ).join("");
+      document.getElementById("modal-qr").classList.add("open");
+    }
+
+    function cerrarModalQR() {
+      document.getElementById("modal-qr").classList.remove("open");
+      document.getElementById("qr-manual-input").value = "";
+    }
+
+    function procesarCodigoQR(codigo) {
+      const limpio = (codigo || "").trim().toUpperCase();
+      if (!limpio) return;
+
+      const pedido = pedidos.find(p => p.numero === limpio);
+      cerrarModalQR();
+
+      if (pedido) {
+        cambiarEstado(pedido.id);
+        document.getElementById("filtro-numero").value = limpio;
+        renderizarPedidos();
+      } else {
+        document.getElementById("input-numero").value = limpio;
+        mostrarToast("Código " + limpio + " no encontrado. Listo para registrar.");
+      }
+    }
+
+    function mostrarToast(msg) {
+      const toast = document.getElementById("toast");
+      document.getElementById("toast-msg").textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 3000);
+    }
+  </script>
+</body>
+</html>
